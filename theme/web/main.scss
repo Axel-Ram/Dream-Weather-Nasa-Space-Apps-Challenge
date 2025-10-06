@@ -1,0 +1,293 @@
+@import "custom-variables";
+@import "theme-dark";
+@import "theme-neutral";
+
+/* Your original style for the map container */
+.leaflet-container {
+    border-radius: 15px; /* Use the same radius */
+    overflow: hidden; /* CRITICAL: Hides the sharp edges of the map tiles */
+}
+
+/* * Dark Mode Styles
+ * These styles will only apply when the user's system preference is 'dark'
+ */
+@media (prefers-color-scheme: dark) {
+    /* * 1. Invert the tile colors to create a dark theme
+     * This filter chain inverts the image colors, then fine-tunes the brightness, 
+     * contrast, and hue to make it look more like a dark map.
+     */
+    .leaflet-tile {
+        filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+    }
+
+    /* * 2. Style the other Leaflet UI elements for dark mode
+     * This includes the zoom controls and attribution label
+     */
+    .leaflet-control-zoom-in,
+    .leaflet-control-zoom-out,
+    .leaflet-control-attribution {
+        filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+        background-color: #333; /* Darker background for controls */
+        color: #fff; /* Light text color for attribution */
+    }
+
+    /* * 3. Set a dark background for the map container
+     * This prevents a flash of white when tiles are still loading or when panning the map quickly.
+     */
+    .leaflet-container {
+        background: #303030;
+    }
+
+    /* * BONUS: Dark mode for popups (optional)
+     * You might need to adjust this depending on how you create your popups.
+     */
+    .leaflet-popup-content-wrapper {
+        background: #444; /* Dark popup background */
+        color: #fff;       /* Light text color */
+    }
+    
+    .leaflet-popup-tip {
+        background: #444; /* Dark popup arrow */
+    }
+}
+
+.control-label {
+    color: #EAEAEA  !important;
+}
+
+.form-control {
+    background-color: #33313D !important;
+    color: white !important;
+    border-width: 5px !important;
+    border-color: white !important;
+    border-radius: 15px !important;
+}
+
+.mx-compound-control .btn {
+    color: white !important;
+    background-color: #33313D !important;
+    border-color: white !important;
+    border-width: 5px !important;
+    border-radius: 15px !important;
+}
+
+.mx-calendar{
+    color: white !important;
+    background-color: #33313D !important;
+    border-color: white !important;
+    border-width: 5px !important;
+    border-radius: 15px !important;
+}
+
+.mx-calendar td {
+    color: white !important;
+}
+.mx-calendar td:hover {
+
+    color: #33313D !important;
+}
+
+/* Apply these styles to the custom class you are using for this button */
+.btn-style-icon {
+    /* Existing Styles - Kept as is */
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+    font-size: 4em;
+    color: white;
+    background-color: #33313D;
+
+    /* --- CRITICAL ADDITIONS FOR CENTERING --- */
+    display: flex;             /* 1. Enable Flexbox layout */
+    justify-content: center;   /* 2. Center content horizontally */
+    align-items: center;       /* 3. Center content vertically */
+    padding: 0;                /* 4. Remove default padding to ensure the icon is truly centered */
+    line-height: 1;            /* 5. Prevents any weird vertical spacing issues from the font */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Optional: Adds a subtle depth effect */
+    transition: background-color 0.2s; /* Optional: Adds a nice hover effect */
+}
+
+/* Optional: Add a hover state for better user feedback */
+.btn-style-icon:hover {
+    background-color: white !important; /* Slightly darker shade of blue on hover */
+    color: #2e7ae5 !important;
+    cursor: pointer;
+}
+
+
+// CLASES CLIMAAAAA
+
+// --- Caliente Condition ---
+
+// --- Caliente Condition ---
+
+.c1.caliente {
+    background-color: #F5563A;
+}
+
+.c2.caliente {
+  background: #E0531B; // Fallback for older browsers
+  background: linear-gradient(180deg, rgba(224, 83, 27, 1) 0%, rgba(119, 28, 11, 1) 100%);
+}
+
+.c3.caliente {
+  background: #F5793A; // Fallback for older browsers
+  background: linear-gradient(180deg, rgba(245, 121, 58, 1) 0%, #9D2D2D 100%);
+}
+
+
+// --- Frio Condition ---
+
+.c1.frio {
+    background-color: #3A8BF5;
+}
+
+.c2.frio {
+  background: #1B70E0; // Fallback for older browsers
+  background: linear-gradient(180deg, rgba(27, 112, 224, 1) 0%, rgba(11, 58, 119, 1) 100%);
+}
+
+.c3.frio {
+  background: #3A8BF5; // Fallback for older browsers
+  background: linear-gradient(180deg, #3A8BF5 0%, #362D9D 100%);
+}
+
+
+// --- Humedo Condition ---
+
+.c1.humedo {
+  background-color: #73A6B6;
+}
+.c2.humedo {
+  background: #73A6B6;
+  background: linear-gradient(180deg, #73A6B6 0%, #436a77 100%);
+}
+.c3.humedo {
+  background: #84bbc9;
+  background: linear-gradient(180deg, #84bbc9 0%, #3c5e69 100%);
+}
+
+
+// --- Viento Condition ---
+
+.c1.viento {
+  background-color: #9E9E9E;
+}
+.c2.viento {
+  background: #9E9E9E;
+  background: linear-gradient(180deg, #9E9E9E 0%, #616161 100%);
+}
+.c3.viento {
+  background: #BDBDBD;
+  background: linear-gradient(180deg, #BDBDBD 0%, #757575 100%);
+}
+
+
+// --- Incomodo Condition ---
+
+.c1.incomodo {
+  background-color: #A1887F;
+}
+.c2.incomodo {
+  background: #A1887F;
+  background: linear-gradient(180deg, #A1887F 0%, #5D4037 100%);
+}
+.c3.incomodo {
+  background: #BCAAA4;
+  background: linear-gradient(180deg, #BCAAA4 0%, #5D4037 100%);
+}
+
+// --- Default (Dark Mode) Condition ---
+
+.c1.default {
+  background-color: #212121;
+}
+.c2.default {
+  background: #424242;
+  background: linear-gradient(180deg, #424242 0%, #111111 100%);
+}
+.c3.default {
+  background: #303030;
+  background: linear-gradient(180deg, #303030 0%, #000000 100%);
+}
+
+
+// --- C4 Button Styles ---
+
+/* Base styles for the c4 button, regardless of condition */
+.c4 {
+    border-radius: 50%;
+    height: 100px;
+    width: 100px;
+    font-size: 4em;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    line-height: 1;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: background-color 0.2s, color 0.2s;
+    cursor: pointer;
+}
+
+/* Frio state for c4 */
+.c4.frio {
+    background-color: #3A87F1;
+    color: white;
+}
+.c4.frio:hover {
+    background-color: white !important;
+    color: #2e7ae5 !important;
+}
+
+/* Caliente state for c4 */
+.c4.caliente {
+    background-color: #F5563A; /* Matching c1 */
+    color: white;
+}
+.c4.caliente:hover {
+    background-color: white !important;
+    color: #F5563A !important;
+}
+
+/* Humedo state for c4 */
+.c4.humedo {
+    background-color: #73A6B6; /* Matching c1 */
+    color: white;
+}
+.c4.humedo:hover {
+    background-color: white !important;
+    color: #73A6B6 !important;
+}
+
+/* Viento state for c4 */
+.c4.viento {
+    background-color: #757575;
+    color: white; 
+}
+.c4.viento:hover {
+    background-color: white !important;
+    color: #757575 !important;
+}
+
+/* Incomodo state for c4 */
+.c4.incomodo {
+    background-color: #A1887F; /* Matching c1 */
+    color: white;
+}
+.c4.incomodo:hover {
+    background-color: white !important;
+    color: #A1887F !important;
+}
+
+/* Default state for c4 */
+.c4.default {
+    background-color: #303030;
+    color: white;
+}
+.c4.default:hover {
+    background-color: #616161 !important;
+    color: white !important;
+}
+
